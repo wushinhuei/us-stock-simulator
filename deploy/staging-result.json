@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-08-26T04:10:00+08:00",
+  "verifiedAt": "2026-08-26T04:44:00+08:00",
   "environment": "staging",
   "projectId": "us-stock-simulator-20260825",
   "region": "asia-east1",
@@ -7,8 +7,13 @@
   "pagesUrl": "https://wushinhuei.github.io/us-stock-simulator/",
   "apiUrl": "https://us-stock-simulator-api-708993332539.asia-east1.run.app",
   "apiHealth": "ok",
-  "dashboard": "DASHBOARD_NOT_READY",
+  "dashboard": "BOOTSTRAP",
   "job": "us-stock-simulator-job",
+  "jobImage": "asia-east1-docker.pkg.dev/us-stock-simulator-20260825/us-stock-simulator/us-stock-simulator:staging-c2fc262",
+  "jobMode": "tick",
+  "bootstrapExecution": "us-stock-simulator-job-9n2rc",
+  "bootstrapExecutionStatus": "SUCCESS",
+  "bootstrapSecret": "us-stock-simulator-bootstrap",
   "scheduler": {
     "name": "us-stock-simulator-5min",
     "state": "PAUSED"
