@@ -76,10 +76,34 @@ async function runTick(options = {}) {
   return dashboard;
 }
 
+async function initializeBootstrap(options = {}) {
+  const config = options.config || CONFIG;
+  const repository = options.repository || repositoryFromEnvironment();
+  const now = options.now || new Date();
+  const saved = await repository.loadState();
+  const account = saved.account || createAccount(options.bootstrap || await loadBootstrap(), config);
+  const engine = new SimulationEngine({ account, config });
+  const dashboard = engine.dashboard([], {}, { timestamp: now.toISOString() });
+  dashboard.dataStatus = 'BOOTSTRAP';
+  await repository.saveState({
+    ...saved,
+    account: engine.account,
+    lastRun: saved.lastRun || null,
+    bootstrapInitializedAt: saved.bootstrapInitializedAt || now.toISOString()
+  });
+  await repository.publishDashboard(dashboard);
+  return dashboard;
+}
+
 async function main() {
   const mode = process.env.RUN_MODE || 'tick';
   const repository = repositoryFromEnvironment();
   if (mode === 'api') return require('./api').startApi(repository);
+  if (mode === 'bootstrap') {
+    const result = await initializeBootstrap({ repository });
+    console.log(JSON.stringify({ event: 'bootstrap-complete', generatedAt: result.generatedAt, dataStatus: result.dataStatus }));
+    return result;
+  }
   if (mode === 'tick') {
     const result = await runTick({ repository });
     console.log(JSON.stringify({ event: result.skipped ? 'tick-skipped' : 'tick-complete', reason: result.reason, generatedAt: result.generatedAt, dataStatus: result.dataStatus }));
@@ -90,4 +114,4 @@ async function main() {
 
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
 
-module.exports = { SECTOR_PROXY, isQuoteFresh, loadBootstrap, runTick, selectCandidate, zonedDate, zonedTime };
+module.exports = { SECTOR_PROXY, initializeBootstrap, isQuoteFresh, loadBootstrap, runTick, selectCandidate, zonedDate, zonedTime };

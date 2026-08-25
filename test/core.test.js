@@ -13,6 +13,7 @@ const { createServer } = require('../src/api');
 const { MemoryRepository, ROOT_COLLECTION } = require('../src/repository');
 const { scoreCandidate } = require('../src/scoring');
 const { marketDecision, zonedTime } = require('../src/time');
+const { initializeBootstrap } = require('../src/main');
 const { fetchChart } = require('../src/yahoo');
 
 function bars(count, start = 50, step = 0.35, intervalMs = 86_400_000) {
@@ -73,6 +74,25 @@ test('bootstrap accepts only fixed-universe whole-share positions', () => {
   assert.equal(account.positions.length, 1);
   assert.equal(account.positions[0].shares, 2);
   assert.equal(account.systemId, CONFIG.systemId);
+});
+
+test('bootstrap mode initializes dashboard without orders and is idempotent', async () => {
+  const repository = new MemoryRepository();
+  const bootstrap = {
+    asOf: '2026-08-25T20:00:00Z',
+    cash: 3177.16,
+    initialEquity: 8326.96,
+    positions: [{ symbol: 'SPYM', shares: 35, averagePrice: 89.64129, lastPrice: 90.02, strategy: 'SWING' }]
+  };
+  const now = new Date('2026-08-26T00:30:00Z');
+  const first = await initializeBootstrap({ repository, bootstrap, now });
+  const second = await initializeBootstrap({ repository, bootstrap: { cash: 1 }, now: new Date('2026-08-26T00:35:00Z') });
+  assert.equal(first.dataStatus, 'BOOTSTRAP');
+  assert.equal(first.account.cash, 3177.16);
+  assert.equal(first.account.positions[0].shares, 35);
+  assert.equal(first.account.orders.length, 0);
+  assert.equal(second.account.cash, 3177.16);
+  assert.equal((await repository.loadState()).account.initialEquity, 8326.96);
 });
 
 test('leveraged 10% cap blocks additions without forcing seeded sales', () => {
