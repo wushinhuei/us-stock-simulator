@@ -33,6 +33,8 @@ jobs:
           cp -R web/. _site/
           node -e "const fs=require('fs'); const api=process.env.US_SIM_API_URL || ''; fs.writeFileSync('_site/config.js', 'window.US_SIM_CONFIG = '+JSON.stringify({apiUrl: api})+';\n')"
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
