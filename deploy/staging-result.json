@@ -1,0 +1,28 @@
+{
+  "verifiedAt": "2026-08-26T04:10:00+08:00",
+  "environment": "staging",
+  "projectId": "us-stock-simulator-20260825",
+  "region": "asia-east1",
+  "repository": "https://github.com/wushinhuei/us-stock-simulator",
+  "pagesUrl": "https://wushinhuei.github.io/us-stock-simulator/",
+  "apiUrl": "https://us-stock-simulator-api-708993332539.asia-east1.run.app",
+  "apiHealth": "ok",
+  "dashboard": "DASHBOARD_NOT_READY",
+  "job": "us-stock-simulator-job",
+  "scheduler": {
+    "name": "us-stock-simulator-5min",
+    "state": "PAUSED"
+  },
+  "serviceAccount": "us-stock-simulator-runner@us-stock-simulator-20260825.iam.gserviceaccount.com",
+  "bucket": "gs://us-stock-simulator-20260825-data",
+  "firestoreRoot": "us_simulator_v1",
+  "appsScript": {
+    "name": "美股模擬交易系統",
+    "scriptId": "1bz_aUqfZhYOsfo8ooMrCk-B7sekFPAdVH18Yw02qA8fXMRDFjx2LQzeF",
+    "triggerCount": 0,
+    "publicDeployment": false
+  },
+  "notifications": false,
+  "brokerage": false,
+  "productionSchedulerEnabled": false
+}

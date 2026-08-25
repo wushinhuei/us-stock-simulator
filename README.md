@@ -29,6 +29,17 @@ npm.cmd test
 npm.cmd run check
 ```
 
+## Staging 部署
+
+- GitHub Pages：<https://wushinhuei.github.io/us-stock-simulator/>
+- Cloud Run API：<https://us-stock-simulator-api-708993332539.asia-east1.run.app>
+- Cloud Run Job：`us-stock-simulator-job`（尚未執行起始快照）
+- Cloud Scheduler：`us-stock-simulator-5min`（保持暫停）
+- Apps Script：`美股模擬交易系統`（唯讀代理、0 個觸發器、未公開部署）
+
+目前 `/health` 已上線；在私密起始快照尚未初始化前，`/dashboard` 會回傳
+`DASHBOARD_NOT_READY`。這是預期的安全狀態，不代表正式排程已啟用。
+
 ## 私密起始快照
 
 複製 `bootstrap-account.example.json` 為 `bootstrap-account.json`，再填入施工當日重新確認的現金、持股、成本與市值。實際檔案已由 `.gitignore` 排除，不得提交到 GitHub、放進網頁或寫入 Apps Script。
