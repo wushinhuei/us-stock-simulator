@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>美股模擬交易系統</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Independent US Market Simulator</p>
+      <h1>美股模擬交易系統</h1>
+      <p>獨立於正式美股提醒系統；只模擬、不連券商、不發 LINE 或 Email。</p>
+    </div>
+    <button id="refreshButton" type="button">更新畫面</button>
+  </header>
+  <div class="warning">美股模擬交易，不是實單建議。手續費與交易稅皆以 0 計算，成交價格另含保守滑價。</div>
+  <main>
+    <section class="metrics" aria-label="帳戶摘要">
+      <article><span>模擬總資產</span><strong id="equity">—</strong></article>
+      <article><span>現金</span><strong id="cash">—</strong></article>
+      <article><span>累計報酬</span><strong id="return">—</strong></article>
+      <article><span>最大回撤</span><strong id="drawdown">—</strong></article>
+      <article><span>槓桿 ETF 比重</span><strong id="leverage">—</strong></article>
+      <article><span>資料狀態</span><strong id="dataStatus">—</strong></article>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><h2>目前模擬持倉</h2><p>起始快照只匯入一次，之後與實際帳戶完全分離。</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>代號</th><th>策略</th><th>股數</th><th>成本</th><th>現價</th><th>市值</th><th>未實現損益</th></tr></thead><tbody id="positions"></tbody></table></div>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><h2>A 級候選標的</h2><p>固定標的池，80 分以上且資料完整才列入。</p></div></div>
+      <div id="candidates" class="cards"></div>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><h2>今日模擬交易</h2><p>整股、下一根 5 分鐘 K 棒成交；不計手續費與交易稅。</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>時間</th><th>動作</th><th>代號</th><th>策略</th><th>股數</th><th>價格</th><th>原因</th></tr></thead><tbody id="trades"></tbody></table></div>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><h2>資產曲線</h2><p>依每日模擬總資產計算，不包含任何實際券商資料同步。</p></div></div>
+      <div id="curve" class="curve"></div>
+    </section>
+    <section class="panel status-panel">
+      <div><span>最後資料時間</span><strong id="updatedAt">—</strong></div>
+      <div><span>市場時間</span><strong id="marketTime">—</strong></div>
+      <div><span>資料來源</span><strong>Yahoo Finance Chart API</strong></div>
+      <div><span>通知</span><strong>關閉</strong></div>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

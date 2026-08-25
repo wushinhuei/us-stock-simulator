@@ -1,0 +1,41 @@
+name: Deploy dashboard to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build static dashboard
+        env:
+          US_SIM_API_URL: ${{ vars.US_SIM_API_URL }}
+        run: |
+          mkdir _site
+          cp -R web/. _site/
+          node -e "const fs=require('fs'); const api=process.env.US_SIM_API_URL || ''; fs.writeFileSync('_site/config.js', 'window.US_SIM_CONFIG = '+JSON.stringify({apiUrl: api})+';\n')"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

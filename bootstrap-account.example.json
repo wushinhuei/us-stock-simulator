@@ -1,0 +1,14 @@
+{
+  "asOf": "REPLACE_WITH_CONFIRMED_ISO_TIMESTAMP",
+  "cash": 0,
+  "initialEquity": 0,
+  "positions": [
+    {
+      "symbol": "SPYM",
+      "shares": 0,
+      "averagePrice": 0,
+      "lastPrice": 0,
+      "strategy": "SWING"
+    }
+  ]
+}
