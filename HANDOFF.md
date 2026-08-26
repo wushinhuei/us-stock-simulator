@@ -1,7 +1,9 @@
 # 美股模擬交易系統交接說明
 
-交接日期：2026-08-27  
-系統 ID：`us-stock-simulator-v1`  
+交接日期：2026-08-27
+
+系統 ID：`us-stock-simulator-v1`
+
 環境：`staging`
 
 ## 系統邊界
